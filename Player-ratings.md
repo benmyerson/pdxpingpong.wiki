@@ -1,0 +1,28 @@
+The Parse app computes player ratings using a form of the [Elo rating system](https://en.wikipedia.org/wiki/Elo_rating_system).
+
+#### Provisional players
+
+All players begin with a rating of 1200. Each player's first 6 games are considered provisional. During the provisional period, a player's rating is determined by the average of their opponents' ratings, + 400 for each win and - 400 for each loss.
+
+#### Elo ratings
+
+After the provisional period, player ratings are determined using an Elo-style method. Suppose the player's rating is r and the opponent's rating is r<sub>opp</sub>. If each loss counts as 0 points and each win counts as 1 point, the player's expected (average) score &lt;s&gt; for the game is
+
+&lt;s&gt; = 1 / ( 1 + 10<sup>(r<sub>opp</sub> - r)/400</sup> )
+
+Since b = e<sup>ln b</sup>, b<sup>x</sup> = e<sup>x ln b</sup>, and in the code, this is computed as
+
+&lt;s&gt; = 1 / ( 1 + e<sup>(r<sub>opp</sub> - r) ln 10/400</sup> )
+
+This number satisfies 0 < &lt;s&gt; < 1.
+
+The actual result s is a win (1 point) or a loss (0 points).
+
+The change in the player's rating is:
+
+Δr = K * (s - &lt;s&gt;)
+
+where K is an arbitrary constant called the "K factor." In the code, it is set to 40, but see the
+Wikipedia article for a discussion of K factors. In the future it should probably be adjusted.
+
+Since 0 < &lt;s&gt; < 1 and s is either 0 or 1, a win always results in an increase (positive Δr), and a loss always results in a decrease. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
