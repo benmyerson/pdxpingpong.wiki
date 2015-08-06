@@ -20,9 +20,9 @@ The actual result s is a win (1 point) or a loss (0 points).
 
 The change in the player's rating is:
 
-Δr = K * (s - &lt;s&gt;)
+Δr = K  (s - &lt;s&gt;)
 
 where K is an arbitrary constant called the "K factor." In the code, it is set to 40, but see the
-Wikipedia article for a discussion of K factors. In the future it should probably be adjusted.
+Wikipedia article for a discussion of K factors. In the future it should probably be reduced.
 
-Since 0 < &lt;s&gt; < 1 and s is either 0 or 1, a win always results in an increase (positive Δr), and a loss always results in a decrease. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
+Since 0 < &lt;s&gt; < 1 and s is either 0 or 1, Δr can never be 0. A win always results in an increase (positive Δr), and a loss always results in a decrease in the player's rating. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
