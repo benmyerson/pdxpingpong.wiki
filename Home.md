@@ -1,1 +1,1 @@
-[Player ratings]
+[[Player ratings]]
