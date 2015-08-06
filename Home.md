@@ -1,1 +1,1 @@
-Welcome to the pdxpingpong wiki!
+[Player ratings]
