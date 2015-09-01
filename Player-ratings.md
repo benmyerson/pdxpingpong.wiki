@@ -22,7 +22,6 @@ The change in the player's rating is:
 
 Δr = K  (s - &lt;s&gt;)
 
-where K is an arbitrary constant called the "K factor." In the code, it is set to 40, but see the
-Wikipedia article for a discussion of K factors. In the future it should probably be reduced.
+where K is an arbitrary constant called the "K factor." Currently, a K factor of 32 is used by default. If either player in a game is provisional, a K factor of 24 is used instead. The K factor is recorded in Parse with each Game object. It will likely vary in the future.
 
 Since 0 < &lt;s&gt; < 1 and s is either 0 or 1, Δr can never be 0. A win always results in an increase (positive Δr), and a loss always results in a decrease in the player's rating. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
