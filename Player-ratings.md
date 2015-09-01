@@ -6,22 +6,22 @@ All players begin with a rating of 1200. Each player's first 6 games are conside
 
 #### Elo ratings
 
-After the provisional period, player ratings are determined using an Elo-style method. Suppose the player's rating is r and the opponent's rating is r<sub>opp</sub>. If each loss counts as 0 points and each win counts as 1 point, the player's expected (average) score &lt;s&gt; for the game is
+After the provisional period, player ratings are determined using an Elo-style method. Suppose the player's rating is R and the opponent's rating is R<sub>opp</sub>. If each loss counts as 0 points and each win counts as 1 point, the player's expected (average) score &lt;S&gt; for the game is
 
-&lt;s&gt; = 1 / ( 1 + 10<sup>(r<sub>opp</sub> - r)/400</sup> )
+&lt;S&gt; = 1 / ( 1 + 10<sup>(R<sub>opp</sub> - R)/400</sup> )
 
 Since b = e<sup>ln b</sup>, b<sup>x</sup> = e<sup>x ln b</sup>, and in the code, this is computed as
 
-&lt;s&gt; = 1 / ( 1 + e<sup>(r<sub>opp</sub> - r) ln 10/400</sup> )
+&lt;S&gt; = 1 / ( 1 + e<sup>(R<sub>opp</sub> - R) ln 10/400</sup> )
 
-This number satisfies 0 < &lt;s&gt; < 1.
+This number satisfies 0 < &lt;S&gt; < 1.
 
-The actual result s is a win (1 point) or a loss (0 points).
+The actual result S is a win (1 point) or a loss (0 points).
 
 The change in the player's rating is:
 
-Δr = K  (s - &lt;s&gt;)
+ΔR = K  (S - &lt;S&gt;)
 
 where K is an arbitrary constant called the "K factor." Currently, a K factor of 32 is used by default. If either player in a game is provisional, a K factor of 24 is used instead. The K factor is recorded in Parse with each Game object. It will likely vary in the future.
 
-Since 0 < &lt;s&gt; < 1 and s is either 0 or 1, Δr can never be 0. A win always results in an increase (positive Δr), and a loss always results in a decrease in the player's rating. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
+Since 0 < &lt;S&gt; < 1 and S is either 0 or 1, ΔR can never be 0. A win always results in an increase (positive ΔR), and a loss always results in a decrease in the player's rating. The other party always loses or gains the same amount, respectively (unless they are provisional). K is the largest number of points it is possible to win in a single game, in the case of a heavy upset (where the victor is much, much lower rated than the loser). When two players who are equally rated play, they each gain or lose K/2 points.
