@@ -12,9 +12,9 @@ After the provisional period, player ratings are determined using an Elo-style m
 
 Since b = e<sup>ln b</sup>, b<sup>x</sup> = e<sup>x ln b</sup>, and in the code, this is computed as
 
-&lt;S&gt; = 1 / ( 1 + e<sup>(R<sub>opp</sub> - R) ln 10/400</sup> )
+&lt;S&gt; = 1 / ( 1 + exp(q(R<sub>opp</sub> - R)))
 
-This number satisfies 0 < &lt;S&gt; < 1.
+where q = ln 10/400. This number satisfies 0 < &lt;S&gt; < 1.
 
 The actual result S is a win (1 point) or a loss (0 points).
 
